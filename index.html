@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMart — Premium E-Commerce Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="brandLogo">
+        <span class="brand-mark">N</span>
+        <span id="storeNameText">NovaMart</span>
+      </a>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search products, brands, categories..." />
+      </div>
+
+      <nav class="nav-actions">
+        <button class="btn-icon" id="themeToggle" title="Toggle Dark/Light Theme">🌙</button>
+        <button class="btn-icon" id="openWishlistBtn" title="Wishlist">
+          ❤️ <span class="badge" id="wishlistCount">0</span>
+        </button>
+        <button class="btn-icon" id="openCartBtn" title="Cart">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="btn-icon" id="openSettingsBtn" title="Store Settings">⚙️</button>
+        <button class="btn btn-primary" id="openAuthBtn">Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill" id="heroTag">2026 Premium Collection</span>
+        <h1 id="heroTitle">Elevate Your Everyday Style & Tech</h1>
+        <p id="heroSubtitle">Curated electronics, lifestyle gear, fashion, and chilled beverages with instant local checkout and full store settings.</p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-primary btn-lg">Shop Now</a>
+          <button class="btn btn-outline btn-lg" id="heroSettingsBtn">Customize Store</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-stat">
+          <strong>12+</strong>
+          <span>Curated Items</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="promoHintCode">SAVE10</strong>
+          <span>10% Promo Code</span>
+        </div>
+        <div class="hero-stat">
+          <strong id="freeShipHint">₹999+</strong>
+          <span>Free Shipping</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters & Sort -->
+  <main class="container main-content" id="catalog">
+    <div class="toolbar">
+      <div class="category-chips" id="categoryChips"></div>
+      <div class="sort-wrap">
+        <label for="sortSelect">Sort:</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Slide-Over Cart Drawer -->
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button class="btn-close" data-close="cartDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (SAVE10)" />
+        <button class="btn btn-outline" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="summary-lines">
+        <div><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div><span>Discount</span><span id="cartDiscount">-₹0</span></div>
+        <div><span>Shipping</span><span id="cartShipping">₹0</span></div>
+        <div class="total-line"><strong>Total</strong><strong id="cartTotal">₹0</strong></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <aside class="drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h2>Your Wishlist</h2>
+      <button class="btn-close" data-close="wishlistDrawer">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistItems"></div>
+  </aside>
+
+  <!-- Full Settings Modal -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Store Settings & Admin</h2>
+        <button class="btn-close" data-close="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-grid">
+          <div class="form-group">
+            <label for="setStoreName">Store Name</label>
+            <input type="text" id="setStoreName" />
+          </div>
+          <div class="form-group">
+            <label for="setCurrency">Currency</label>
+            <select id="setCurrency">
+              <option value="INR">INR (₹)</option>
+              <option value="BTN">BTN (Nu.)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="setTheme">Theme Mode</label>
+            <select id="setTheme">
+              <option value="dark">Dark Mode</option>
+              <option value="light">Light Mode</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="setAccent">Accent Color</label>
+            <input type="color" id="setAccent" value="#10b981" />
+          </div>
+          <div class="form-group">
+            <label for="setTaxRate">Tax Rate (%)</label>
+            <input type="number" id="setTaxRate" min="0" max="50" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="setFreeShip">Free Shipping Threshold</label>
+            <input type="number" id="setFreeShip" min="0" step="50" />
+          </div>
+          <div class="form-group">
+            <label for="setShippingFee">Standard Shipping Fee</label>
+            <input type="number" id="setShippingFee" min="0" step="10" />
+          </div>
+          <div class="form-group">
+            <label for="setPromoCode">Active Promo Code</label>
+            <input type="text" id="setPromoCode" />
+          </div>
+        </div>
+
+        <hr class="divider" />
+        <h3>Add New Product (Quick Admin)</h3>
+        <div class="settings-grid">
+          <div class="form-group">
+            <label for="newProdName">Product Name</label>
+            <input type="text" id="newProdName" placeholder="e.g. Leather Boots" />
+          </div>
+          <div class="form-group">
+            <label for="newProdCat">Category</label>
+            <input type="text" id="newProdCat" placeholder="e.g. Fashion" />
+          </div>
+          <div class="form-group">
+            <label for="newProdPrice">Base Price (INR)</label>
+            <input type="number" id="newProdPrice" placeholder="e.g. 1499" />
+          </div>
+          <div class="form-group">
+            <label for="newProdEmoji">Icon / Emoji</label>
+            <input type="text" id="newProdEmoji" placeholder="e.g. 🥾" />
+          </div>
+        </div>
+        <button class="btn btn-outline" id="addProductBtn">+ Add Product to Store</button>
+
+        <hr class="divider" />
+        <div class="danger-zone">
+          <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+          <button class="btn btn-danger" id="resetStoreBtn">Reset All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth / Account Modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="authTitle">Login / Register</h2>
+        <button class="btn-close" data-close="authModal">✕</button>
+      </div>
+      <div class="modal-body" id="authBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>Checkout</h2>
+        <button class="btn-close" data-close="checkoutModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="coName">Full Name</label>
+          <input type="text" id="coName" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="coPhone">Phone Number</label>
+          <input type="tel" id="coPhone" placeholder="Mobile number" />
+        </div>
+        <div class="form-group">
+          <label for="coAddress">Delivery Address</label>
+          <textarea id="coAddress" rows="3" placeholder="House, street, city, pin"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="coPayment">Payment Method</label>
+          <select id="coPayment">
+            <option value="COD">Cash on Delivery (COD)</option>
+            <option value="UPI">UPI / QR Pay (Demo)</option>
+            <option value="CARD">Debit / Credit Card (Demo)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" id="placeOrderBtn">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="backdrop"></div>
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <span id="footerStoreName">NovaMart</span>. All rights reserved. Built with standalone HTML, CSS & JS.</p>
+    </div>
+  </footer>
+
+  <!-- Modular JavaScript Files -->
+  <script src="js/data.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
